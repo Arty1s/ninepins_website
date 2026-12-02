@@ -10,8 +10,7 @@ const routes = [
   "/turnaje",
   "/cennik",
   "/galeria",
-  "/kontakt",
-  "/city-league"
+  "/kontakt"
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

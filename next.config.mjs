@@ -19,8 +19,14 @@ const nextConfig = {
       }
     ]
   },
-  async rewrites() {
-    const fastApiUrl = process.env.FASTAPI_URL;
+  async redirects() {
+    return [
+      // Mestská liga lives on its own site; the in-app page was empty.
+      { source: "/city-league", destination: "https://mskl.kolkyhlohovec.com", permanent: false },
+      { source: "/city-league/:path*", destination: "https://mskl.kolkyhlohovec.com/:path*", permanent: false }
+    ];
+  },
+  async rewrites() {    const fastApiUrl = process.env.FASTAPI_URL;
     if (!fastApiUrl) return [];
     const api = fastApiUrl.replace(/\/$/, "");
 

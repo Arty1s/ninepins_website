@@ -4,7 +4,7 @@ import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 const footerGroups = [
   { title: "Klub", links: [{ label: "O klube", href: "/o_klube.html" }, { label: "Tímy", href: "/timy" }, { label: "Členstvo", href: "/cennik" }, { label: "Kontakt", href: "/kontakt" }] },
-  { title: "Súťaže", links: [{ label: "Zápasy", href: "/zapasy" }, { label: "Turnaje", href: "/turnaje" }, { label: "Mestská liga", href: "/city-league" }, { label: "Galéria", href: "/galeria" }] },
+  { title: "Súťaže", links: [{ label: "Zápasy", href: "/zapasy" }, { label: "Turnaje", href: "/turnaje" }, { label: "Mestská liga", href: "https://mskl.kolkyhlohovec.com" }, { label: "Galéria", href: "/galeria" }] },
   { title: "Kolkáreň", links: [{ label: "O kolkárni", href: "/o_klube.html" }, { label: "Rezervácia dráhy", href: "/kontakt" }, { label: "Cenník", href: "/cennik" }, { label: "Adresa", href: "/kontakt" }] }
 ];
 
