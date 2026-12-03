@@ -1,5 +1,8 @@
 # Backend-only deploy. Frontend lives on Cloudflare Pages.
 # Friend's server: copy this file + backend/.env, then `docker compose up -d`.
+# Watchtower keeps the api image fresh: every push to main that touches
+# backend/ rebuilds ghcr.io/arty1s/ninepins_website-backend:latest and the
+# server pulls it automatically within minutes. No action needed on updates.
 services:
   api:
     build: ./backend
@@ -10,6 +13,8 @@ services:
       - "${BACKEND_PORT:-8000}:8000"
     volumes:
       - kkhc-data:/app/.data
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import os,urllib.request;urllib.request.urlopen('http://127.0.0.1:'+os.environ.get('BACKEND_PORT','8000')+'/health',timeout=8)\""]
@@ -17,6 +22,13 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    command: --interval 300 --cleanup --label-enable
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
 
 volumes:
   kkhc-data:
