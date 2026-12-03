@@ -48,7 +48,47 @@ def read_session_token(token: str | None) -> dict[str, Any] | None:
 def read_request_session(request: Request) -> dict[str, Any] | None:
     admin = read_session_token(request.cookies.get(ADMIN_SESSION_COOKIE))
     user = read_session_token(request.cookies.get(USER_SESSION_COOKIE))
-    return admin or user
+    if admin or user:
+        return admin or user
+    # Frontend (Next.js) session, e.g. after Google login. Verified with the
+    # shared USER_SESSION_SECRET; always treated as member, never as admin.
+    return read_frontend_session_token(request.cookies.get(USER_SESSION_COOKIE))
+
+
+def read_frontend_session_token(token: str | None) -> dict[str, Any] | None:
+    """Verify a Next.js user session (base64url(payload).base64url(HMAC)).
+
+    Lets Google-logged-in members act on their own data (e.g. cancel their
+    own tournament registration) without sharing the admin session secret.
+    Returns None when USER_SESSION_SECRET is not configured.
+    """
+    import base64
+    import json
+
+    secret = get_settings().user_session_secret
+    if not token or not secret:
+        return None
+    try:
+        payload_b64, signature = token.split(".")
+        expected = hmac.new(secret.encode("utf-8"), payload_b64.encode("ascii"), hashlib.sha256).digest()
+        provided = base64.urlsafe_b64decode(signature + "=" * (-len(signature) % 4))
+        if not hmac.compare_digest(provided, expected):
+            return None
+        payload = json.loads(base64.urlsafe_b64decode(payload_b64 + "=" * (-len(payload_b64) % 4)))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if payload.get("role") not in ("member", "admin"):
+        return None
+    if not payload.get("email") or float(payload.get("exp") or 0) < time.time() * 1000:
+        return None
+    return {
+        "email": str(payload["email"]).lower(),
+        "role": "member",
+        "name": payload.get("name"),
+        "provider": "frontend",
+    }
 
 
 def require_admin(request: Request) -> dict[str, Any]:

@@ -438,6 +438,7 @@ export async function cancelTournamentRegistrationInBackend(registrationId: numb
   try {
     const response = await fetch(`/api/tournament-registrations/${registrationId}`, {
       method: "DELETE",
+      credentials: "include",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ email: email || "" })
     });

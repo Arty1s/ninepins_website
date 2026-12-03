@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     # Local-dev only logins (michaela/clen). Always off unless explicitly enabled.
     demo_login_enabled: bool = False
 
+    # Must match the frontend USER_SESSION_SECRET. Lets the backend recognise
+    # Next.js user sessions (Google login) as member sessions. Empty = off.
+    user_session_secret: str = ""
+
     kkhc_data_dir: str = ".data"
 
     next_public_supabase_url: str = ""

@@ -35,10 +35,14 @@ export async function GET(request: NextRequest) {
   });
 
   const response = NextResponse.redirect(new URL(next, request.url));
+  // Share the session with the API subdomain (api.*) so the FastAPI backend
+  // recognises Google-logged-in members. Only set in production via COOKIE_DOMAIN.
+  const cookieDomain = process.env.COOKIE_DOMAIN;
   response.cookies.set(USER_SESSION_COOKIE, createUserSession(data.user, data.session, data.user.app_metadata.provider), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.ADMIN_COOKIE_SECURE === "true",
+    ...(cookieDomain ? { domain: cookieDomain } : {}),
     path: "/",
     maxAge: 60 * 60 * 8
   });
