@@ -20,7 +20,7 @@ const contactCards = [
   },
   {
     title: "Telefón",
-    text: "+421 905 123 456",
+    text: "+421 907 956 648",
     note: "Po – Pia: 8:00 – 18:00",
     icon: Phone,
     href: "tel:+421905123456"

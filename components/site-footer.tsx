@@ -41,7 +41,7 @@ export function SiteFooter() {
           <h3 className="mb-4 text-sm font-black uppercase tracking-[0.08em]">Kontakt</h3>
           <div className="space-y-4 text-sm text-[#9baac0]">
             <p className="flex gap-3"><MapPin size={18} className="shrink-0 text-[#58a3ff]" /> Bernolákova 720/34, 920 01 Hlohovec</p>
-            <p className="flex gap-3"><Phone size={18} className="shrink-0 text-[#58a3ff]" /> +421 905 123 456</p>
+            <p className="flex gap-3"><Phone size={18} className="shrink-0 text-[#58a3ff]" /> +421 907 956 648</p>
             <p className="flex gap-3"><Mail size={18} className="shrink-0 text-[#58a3ff]" /> kkzprezident@gmail.com</p>
           </div>
         </div>
